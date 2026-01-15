@@ -1,0 +1,15 @@
+{
+  "originHash" : "2a1beaa1143c2dbea027d0948788d7685a965616e8851b49535108f5fc8681bf",
+  "pins" : [
+    {
+      "identity" : "prettyui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ajagatobby/PrettyUI.git",
+      "state" : {
+        "revision" : "b1f86dabcc9adbb6b4c0d6205d242a2e91005637",
+        "version" : "1.1.7"
+      }
+    }
+  ],
+  "version" : 3
+}

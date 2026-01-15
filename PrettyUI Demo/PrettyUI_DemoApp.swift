@@ -2,31 +2,37 @@
 //  PrettyUI_DemoApp.swift
 //  PrettyUI Demo
 //
-//  Created by Abdulbasit Ajaga on 14/01/2026.
+//  Entry point for the PrettyUI demo application.
 //
 
 import SwiftUI
-import SwiftData
+import PrettyUI
 
 @main
 struct PrettyUI_DemoApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
+    @StateObject private var toastManager = PToastManager()
+    @AppStorage("selectedTheme") private var selectedTheme = "sky"
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
+                .environmentObject(toastManager)
+                .prettyTheme(currentTheme)
+                .pPopoverRoot()
+                .pToastContainer(manager: toastManager)
         }
-        .modelContainer(sharedModelContainer)
+    }
+    
+    private var currentTheme: PrettyTheme {
+        switch selectedTheme {
+        case "indigo":
+            return .indigo
+        case "emerald":
+            return .emerald
+        case "amber":
+            return .amber
+        default:
+            return .sky
+        }
     }
 }
